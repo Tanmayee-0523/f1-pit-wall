@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ── Tailwind v4 theme tokens ──────────────────────────────────────────── */
+@theme inline {
+  /* Fonts (CSS vars set by next/font in layout.tsx) */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* F1 brand */
+  --color-f1-red:      #E8002D;
+  --color-f1-red-dim:  #8b0018;
+  --color-f1-black:    #0a0a0a;
+
+  /* shadcn semantic tokens */
+  --color-background:           #0a0a0a;
+  --color-foreground:           #f2f2f2;
+  --color-card:                 #0f0f0f;
+  --color-card-foreground:      #f2f2f2;
+  --color-popover:              #141414;
+  --color-popover-foreground:   #f2f2f2;
+  --color-primary:              #E8002D;
+  --color-primary-foreground:   #ffffff;
+  --color-secondary:            #1a1a1a;
+  --color-secondary-foreground: #e5e5e5;
+  --color-muted:                #1e1e1e;
+  --color-muted-foreground:     #737373;
+  --color-accent:               #E8002D;
+  --color-accent-foreground:    #ffffff;
+  --color-destructive:          #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border:               #262626;
+  --color-input:                #262626;
+  --color-ring:                 #E8002D;
+
+  /* Radius */
+  --radius: 0.375rem;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  html { height: 100%; }
+
+  body {
+    background-color: #0a0a0a;
+    color: #f2f2f2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background: #E8002D44; color: #fff; }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #E8002D55; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #E8002D99; }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255 255 255 / 0.04);
+    border: 1px solid rgba(255 255 255 / 0.09);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .glass-light {
+    background: rgba(255 255 255 / 0.06);
+    border: 1px solid rgba(255 255 255 / 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Dot-grid texture background */
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* Label caps (JetBrains Mono, small-caps style) */
+  .label-caps {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255 255 255 / 0.38);
+  }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0 0 0 / 0.055) 2px, rgba(0 0 0 / 0.055) 4px
+    );
+    z-index: 9999;
+  }
+
+  /* F1 red glow */
+  .glow-red {
+    box-shadow: 0 0 24px rgba(232 0 45 / 0.35), 0 0 64px rgba(232 0 45 / 0.12);
+  }
+  .glow-red-sm {
+    box-shadow: 0 0 12px rgba(232 0 45 / 0.4);
+  }
+}
